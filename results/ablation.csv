@@ -1,0 +1,7 @@
+variant,base_depth,games,wins,win_rate,ci_low,ci_high,variant_ms_per_move,base_ms_per_move,variant_avg_depth
++ partition (depth 2),2,400,217,0.542,0.494,0.591,0.05,0.05,2.0
++ partition (depth 4),4,400,211,0.527,0.479,0.576,0.31,0.29,4.0
++ iterative deepening 5 ms,4,100,82,0.82,0.733,0.883,3.5,0.27,6.71
++ iterative deepening 20 ms,4,100,88,0.88,0.802,0.93,11.35,0.29,8.06
++ ID 5 ms + partition,4,100,82,0.82,0.733,0.883,3.43,0.29,5.22
++ ID 20 ms + partition,4,100,87,0.87,0.79,0.922,11.45,0.28,6.37

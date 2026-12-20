@@ -1,0 +1,7 @@
+matchup,games,wins_deeper,win_rate,ci_low,ci_high,ms_per_move_deeper,ms_per_move_shallower
+depth 2 vs depth 1,100,47,0.47,0.375,0.567,0.06,0.03
+depth 3 vs depth 2,100,78,0.78,0.689,0.85,0.16,0.07
+depth 4 vs depth 3,100,54,0.54,0.443,0.634,0.32,0.15
+depth 5 vs depth 4,100,66,0.66,0.563,0.745,0.54,0.27
+depth 6 vs depth 5,100,47,0.47,0.375,0.567,1.04,0.53
+depth 7 vs depth 6,100,58,0.58,0.482,0.672,1.94,1.01
