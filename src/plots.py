@@ -7,7 +7,6 @@ Reads the CSV files in results/ and writes PNG figures to results/figures/.
   fig_nodes_vs_depth.png   E1/E2  nodes explored vs depth, by move ordering (log scale)
   fig_tournament.png       E4     win-rate matrix between agents
   fig_depth_strength.png   E5     win rate of depth n vs depth n-1, with 95% CI
-  fig_ablation.png         E6     win rate of each variant against its base agent
 
 Matplotlib is only needed for plots. All experiments run without it.
 
@@ -97,27 +96,10 @@ def depth_strength():
     save(fig, "fig_depth_strength.png")
 
 
-def ablation():
-    rows = read("ablation.csv")
-    labels = [r["variant"].replace("+ ", "") for r in rows]
-    rate = [float(r["win_rate"]) for r in rows]
-    err_lo = [float(r["win_rate"]) - float(r["ci_low"]) for r in rows]
-    err_hi = [float(r["ci_high"]) - float(r["win_rate"]) for r in rows]
-    fig, ax = plt.subplots(figsize=(4.4, 3.0))
-    ax.barh(range(len(rows)), rate, xerr=[err_lo, err_hi], capsize=3, color="#c9803a")
-    ax.axvline(0.5, color="gray", ls="--", lw=1)
-    ax.set_yticks(range(len(rows))); ax.set_yticklabels(labels, fontsize=7)
-    ax.invert_yaxis()
-    ax.set_xlim(0, 1)
-    ax.set_xlabel("Win rate against the base agent")
-    save(fig, "fig_ablation.png")
-
-
 def main():
     nodes_vs_depth()
     tournament()
     depth_strength()
-    ablation()
 
 
 if __name__ == "__main__":

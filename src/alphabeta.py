@@ -59,8 +59,7 @@ from partition import partition_result
 
 # Partition detection costs more than an ordinary search node, and the exact
 # longest-path computation is only affordable on small regions. So we only run
-# the check once few free squares remain. (A design choice, not a game rule;
-# see the ablation experiment for its effect on speed and strength.)
+# the check once few free squares remain. (A design choice, not a game rule.)
 PARTITION_MAX_FREE = 24
 
 

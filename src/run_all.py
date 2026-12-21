@@ -13,8 +13,7 @@ Steps:
     4. (optional) H4 tuning             -> results/h4_tuning.csv
     5. E4  heuristic tournament         -> results/tournament_*.csv
     6. E5  depth vs strength            -> results/depth_strength.csv
-    7. E6  ablation                     -> results/ablation.csv
-    8. figures                          -> results/figures/*.png
+    7. figures                          -> results/figures/*.png
 
 All random choices use fixed seeds, so repeated runs give the same game
 results. Node counts and win rates are reproducible exactly. Timings
@@ -28,7 +27,6 @@ import time
 import compare_ordering
 import compare_search
 import depth_strength
-import ablation
 import tournament
 import tune_h4
 
@@ -75,9 +73,6 @@ def main():
     tournament.main(games)
     section("E5: depth vs strength")
     depth_strength.main(games)
-    section("E6: ablation")
-    ablation.main(games)
-
     section("Figures")
     try:
         import plots
